@@ -75,3 +75,7 @@ npm run types        # after adding a var to wrangler.example.jsonc
 ```
 
 The tests run against `wrangler.example.jsonc`, so its placeholder values are part of the tests.
+
+## License
+
+[MIT](LICENSE)
