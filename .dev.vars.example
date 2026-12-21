@@ -1,0 +1,7 @@
+# Copy to .dev.vars for `wrangler dev`. In production these are Wrangler secrets.
+OWLEE_WEBHOOK_SECRET=
+OWLEE_API_TOKEN=
+ORBIT_API_TOKEN=
+ORBIT_CHAT_WEBHOOK_URL=
+ORBIT_CHAT_SIGNING_SECRET=
+GITHUB_WEBHOOK_SECRET=

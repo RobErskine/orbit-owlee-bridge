@@ -1,0 +1,5 @@
+node_modules/
+.wrangler/
+.dev.vars
+# Your own deployment config; start from wrangler.example.jsonc.
+wrangler.jsonc

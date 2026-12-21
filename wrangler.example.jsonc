@@ -1,0 +1,64 @@
+// Copy to wrangler.jsonc and fill in your own values. wrangler.jsonc is ignored by git.
+// The tests run against this file, so keep its placeholder values in place here.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "owlee-orbit-bridge",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-16",
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  // Every 15 minutes: resolve Owlee issues after a merge, close the 3-day watch,
+  // notice closed tickets and comment new occurrences (at most once an hour each).
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "owlee-orbit-bridge",
+      // From `npx wrangler d1 create owlee-orbit-bridge`.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Your Orbit and Owlee instances, without a trailing slash.
+    "ORBIT_URL": "https://orbit.example.com",
+    "ORBIT_WORKSPACE_ID": "00000000-0000-4000-8000-000000000001",
+    "OWLEE_URL": "https://owlee.example.com",
+
+    // Optional. The Orbit member that new and reopened tickets are assigned to, such as a coding bot that
+    // picks up its Todo tickets. Leave it empty to create tickets unassigned. An app in APPS can override it.
+    "ASSIGNEE_ID": "00000000-0000-4000-8000-0000000000a1",
+    // Optional. The assignee's name in chat messages ("assigned to Otto").
+    "ASSIGNEE_NAME": "Otto",
+    // Optional. Added after "created SHOP-1, assigned to Otto." and to reopen notes.
+    "PICKUP_NOTE": "Otto picks it up within 2 hours.",
+    // Optional. Members mentioned on a ticket when its fixed error comes back. Comma separated.
+    "NOTIFY_USER_IDS": "00000000-0000-4000-8000-0000000000b1",
+
+    // Owlee error app slug (the prefix of its short ids, lower case: SHOPEXAMPLECOM-12 → shopexamplecom)
+    // → Orbit project, its Todo and Done status ids, and the GitHub repo whose merged pull requests count.
+    "APPS": {
+      "shopexamplecom": {
+        "name": "shop.example.com",
+        "projectKey": "SHOP",
+        "projectId": "00000000-0000-4000-8000-000000000101",
+        "todoStatusId": "00000000-0000-4000-8000-000000000102",
+        "doneStatusId": "00000000-0000-4000-8000-000000000103",
+        "repo": "acme/shop"
+      },
+      "docsexamplecom": {
+        "name": "docs.example.com",
+        "projectKey": "DOCS",
+        "projectId": "00000000-0000-4000-8000-000000000201",
+        "todoStatusId": "00000000-0000-4000-8000-000000000202",
+        "doneStatusId": "00000000-0000-4000-8000-000000000203",
+        "repo": "acme/docs",
+        // This app's tickets go to someone else. "" leaves them unassigned.
+        "assigneeId": "00000000-0000-4000-8000-0000000000a2",
+        "assigneeName": "Dana"
+      }
+    }
+  }
+}

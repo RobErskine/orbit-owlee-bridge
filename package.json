@@ -1,0 +1,19 @@
+{
+  "name": "owlee-orbit-bridge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "types": "wrangler types -c wrangler.example.jsonc --strict-vars=false src/worker-configuration.d.ts",
+    "db:migrate": "wrangler d1 migrations apply owlee-orbit-bridge --remote"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.0",
+    "typescript": "^7.1.2",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.176.0"
+  }
+}
