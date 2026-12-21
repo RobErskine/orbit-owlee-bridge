@@ -1,5 +1,7 @@
 # owlee-orbit-bridge
 
+![Owlee Bridge in an Orbit chat channel: a new error with Create ticket, Ignore and View in Owlee buttons, above an earlier alert that a ticket was created for](docs/alert.jpg)
+
 A Cloudflare Worker that turns [Owlee](https://github.com/coollabsio/owlee) error alerts into
 [Orbit](https://github.com/coollabsio/orbit) tickets, and follows each ticket until the fix is verified.
 
